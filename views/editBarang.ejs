@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Edit Barang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css"/>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Form Edit Barang</h1>
+        <form action="/barang/edit/<%= barang.id %>" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="namaBarang" class="form-label">Nama Barang</label>
+                <input type="text" class="form-control" id="namaBarang" name="nama_barang" value="<%= barang.nama_barang %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_kategori" class="form-label">Kategori</label>
+                <select class="form-control" id="id_kategori" name="id_kategori">
+                    <% kategori.forEach(k => { %>
+                        <option value="<%= k.id_kategori %>" <%= k.id_kategori == barang.id_kategori ? 'selected' : '' %>><%= k.nama_kategori %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="hargaBarang" class="form-label">Harga Barang</label>
+                <input type="number" class="form-control" id="hargaBarang" name="harga_barang" value="<%= barang.harga_barang %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="foto" class="form-label">Gambar Barang</label>
+                <input type="file" class="form-control" id="foto" name="foto"><br>
+                <img src="/img/<%= barang.gambar_barang %>" alt="Current Image" width="150" class="mb-2">
+            </div>
+            <div class="mb-3">
+                <label for="keterangan" class="form-label">Keterangan Barang</label>
+                <textarea class="form-control" id="keterangan" name="keterangan_barang" rows="3"><%= barang.keterangan_barang %></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="stok" class="form-label">Stok Barang</label>
+                <input type="number" class="form-control" id="stok" name="stok_barang" value="<%= barang.stok_barang %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="exp" class="form-label">Expired Date</label>
+                <input type="date" class="form-control" id="exp" name="exp_barang" value="<%= new Date(barang.exp_barang).toISOString().slice(0, 10) %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="status" class="form-label">Status Ketersediaan</label>
+                <select class="form-control" id="status" name="status_ketersediaan" required>
+                    <option value="disabled selected">--Pilih Status Ketersediaan--</option>
+                    <option value="Tersedia" <%= barang.status_ketersediaan == 'Tersedia' ? 'selected' : '' %>>Tersedia</option>
+                    <option value="Habis" <%= barang.status_ketersediaan == 'Habis' ? 'selected' : '' %>>Habis</option>
+                    <option value="Pre-Order" <%= barang.status_ketersediaan == 'Pre-Order' ? 'selected' : '' %>>Pre-Order</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success form-control form-control-lg">Edit</button>
+        </form>
+    </div>
+</body>
+</html>
